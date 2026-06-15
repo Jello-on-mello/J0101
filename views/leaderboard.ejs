@@ -1,0 +1,93 @@
+<%- include("partials/header") %>
+
+<main>
+
+    <section class="game-card">
+
+        <h1 class="game-title">Global Leaderboard</h1>
+
+        <form method="GET" action="/leaderboard" class="game-actions">
+
+            <select name="game">
+                <option value="" <%= selectedGame === "" ? "selected" : "" %>>
+                    All Games
+                </option>
+
+                <option value="tictactoe" <%= selectedGame === "tictactoe" ? "selected" : "" %>>
+                    Tic Tac Toe
+                </option>
+
+                <option value="memory" <%= selectedGame === "memory" ? "selected" : "" %>>
+                    Memory
+                </option>
+
+                <option value="reaction" <%= selectedGame === "reaction" ? "selected" : "" %>>
+                    Reaction
+                </option>
+
+                <option value="clickspeed" <%= selectedGame === "clickspeed" ? "selected" : "" %>>
+                    Click Speed
+                </option>
+            </select>
+
+            <select name="sort">
+                <option value="score_desc" <%= selectedSort === "score_desc" ? "selected" : "" %>>
+                    Highest Score
+                </option>
+
+                <option value="score_asc" <%= selectedSort === "score_asc" ? "selected" : "" %>>
+                    Lowest Score
+                </option>
+
+                <option value="newest" <%= selectedSort === "newest" ? "selected" : "" %>>
+                    Newest
+                </option>
+
+                <option value="oldest" <%= selectedSort === "oldest" ? "selected" : "" %>>
+                    Oldest
+                </option>
+            </select>
+
+            <button type="submit">
+                Apply
+            </button>
+
+        </form>
+
+        <table style="width:100%; border-collapse:collapse; margin-top:20px;">
+
+            <tr>
+                <th>Player</th>
+                <th>Game</th>
+                <th>Score</th>
+                <th>Date</th>
+            </tr>
+
+            <% if (scores.length > 0) { %>
+
+                <% scores.forEach(score => { %>
+
+                    <tr>
+                        <td><%= score.user.username %></td>
+                        <td><%= score.game %></td>
+                        <td><%= score.score %></td>
+                        <td><%= score.createdAt.toLocaleDateString() %></td>
+                    </tr>
+
+                <% }) %>
+
+            <% } else { %>
+
+                <tr>
+                    <td colspan="4">No scores found.</td>
+                </tr>
+
+            <% } %>
+
+        </table>
+
+    </section>
+
+</main>
+
+<%- include("partials/footer") %>

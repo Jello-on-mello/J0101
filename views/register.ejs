@@ -1,0 +1,77 @@
+<%- include("partials/header") %>
+
+<main>
+
+    <section class="game-card">
+
+        <h1 class="game-title">
+            Register
+        </h1>
+
+        <form action="/register" method="POST">
+
+            <div>
+
+                <label>
+                    Username
+                </label>
+
+                <br>
+
+                <input
+                    type="text"
+                    name="username"
+                    required
+                >
+
+            </div>
+
+            <br>
+
+            <div>
+
+                <label>
+                    Email
+                </label>
+
+                <br>
+
+                <input
+                    type="email"
+                    name="email"
+                    required
+                >
+
+            </div>
+
+            <br>
+
+            <div>
+
+                <label>
+                    Password
+                </label>
+
+                <br>
+
+                <input
+                    type="password"
+                    name="password"
+                    required
+                >
+
+            </div>
+
+            <br>
+
+            <button type="submit">
+                Register
+            </button>
+
+        </form>
+
+    </section>
+
+</main>
+
+<%- include("partials/footer") %>

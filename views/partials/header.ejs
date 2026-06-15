@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>GameHub</title>
+
+    <link rel="stylesheet" href="/css/style.css">
+
+</head>
+<body>
+
+<header>
+
+    <nav style="display:flex;justify-content:space-between;align-items:center;">
+
+        <div>
+            <a href="/">Home</a> |
+            <a href="/games">Games</a> |
+            <a href="/leaderboard">Leaderboard</a> |
+            <a href="/reviews">Reviews</a>
+        </div>
+
+        <div>
+
+            <% if (user) { %>
+
+                <a href="/profile">
+                    Logged in as <strong><%= user.username %></strong>
+                </a>
+
+                |
+
+                <a href="/logout">Logout</a>
+
+            <% } else { %>
+
+                <a href="/login">Login</a>
+
+                |
+
+                <a href="/register">Register</a>
+
+            <% } %>
+
+        </div>
+
+    </nav>
+
+</header>

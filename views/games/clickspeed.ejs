@@ -1,0 +1,52 @@
+<%- include("../partials/header") %>
+
+<main class="game-page">
+
+    <section class="game-card">
+        <h1 class="game-title">Click Speed</h1>
+
+        <p>
+            Press Start, wait for the countdown, then click the red button as many times as possible in 5 seconds.
+        </p>
+
+        <div class="game-actions">
+            <button id="startBtn">Start</button>
+        </div>
+
+        <p id="timer" class="status-text">Time: 5.0</p>
+        <p id="score" class="status-text">Clicks: 0</p>
+
+        <div id="gameArea">
+            <button id="clickBtn" class="speed-button" style="display:none;">
+                CLICK ME!
+            </button>
+        </div>
+    </section>
+
+    <section class="game-layout">
+        <div class="panel">
+            <%- include("../partials/gameReviews") %>
+        </div>
+
+        <aside class="side-panel">
+            <div class="panel">
+                <%- include("../partials/gameLeaderboard") %>
+            </div>
+
+            <div class="panel">
+                <%- include("../partials/reviewForm") %>
+            </div>
+        </aside>
+    </section>
+
+</main>
+
+<script src="/js/scoreClient.js"></script>
+<script src="/js/rules.js"></script>
+<script src="/js/clickspeed.js"></script>
+
+<script>
+    startLiveLeaderboard("clickspeed");
+</script>
+
+<%- include("../partials/footer") %>

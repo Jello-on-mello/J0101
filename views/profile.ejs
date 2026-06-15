@@ -1,0 +1,105 @@
+<%- include("partials/header") %>
+
+<main>
+
+    <section class="game-card">
+
+        <h1 class="game-title">User Profile</h1>
+
+        <div class="panel">
+            <h2>Your Data</h2>
+
+            <p>
+                <strong>Username:</strong>
+                <%= user.username %>
+            </p>
+
+            <p>
+                <strong>Email:</strong>
+                <%= user.email %>
+            </p>
+
+            <p>
+                <strong>User ID:</strong>
+                <%= user._id %>
+            </p>
+
+            <p>
+                <strong>Account created:</strong>
+                <%= user.createdAt ? user.createdAt.toLocaleDateString() : "Unknown" %>
+            </p>
+        </div>
+
+        <div class="panel">
+            <h2>Your Best Scores</h2>
+
+            <% if (scores.length > 0) { %>
+
+                <table style="width:100%; border-collapse:collapse;">
+
+                    <tr>
+                        <th>Game</th>
+                        <th>Best Score</th>
+                    </tr>
+
+                    <% scores.forEach(score => { %>
+
+                        <tr>
+                            <td><%= score.game %></td>
+                            <td><%= score.score %></td>
+                        </tr>
+
+                    <% }) %>
+
+                </table>
+
+            <% } else { %>
+
+                <p>You have no scores yet.</p>
+
+            <% } %>
+        </div>
+
+        <div class="panel">
+            <h2>Your Reviews</h2>
+
+            <% if (reviews.length > 0) { %>
+
+                <% reviews.forEach(review => { %>
+
+                    <div class="review-box">
+
+                        <p>
+                            <strong>Game:</strong>
+                            <%= review.game %>
+                        </p>
+
+                        <p>
+                            <strong>Rating:</strong>
+                            <%= review.rating %>/5
+                        </p>
+
+                        <p>
+                            <%= review.comment %>
+                        </p>
+
+                        <a href="/reviews/edit/<%= review._id %>">
+                            <button>Edit</button>
+                        </a>
+
+                    </div>
+
+                <% }) %>
+
+            <% } else { %>
+
+                <p>You have not written any reviews yet.</p>
+
+            <% } %>
+        </div>
+
+    </section>
+
+</main>
+
+<%- include("partials/footer") %>

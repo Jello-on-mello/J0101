@@ -1,0 +1,60 @@
+<%- include("../partials/header") %>
+
+<main class="game-page">
+
+    <section class="game-card">
+        <h1 class="game-title">Tic Tac Toe</h1>
+
+        <p>
+            Choose X or O. X always starts first. You play against a bot.
+        </p>
+
+        <div class="game-actions">
+            <button class="choiceBtn" onclick="startGame('X')">Play as X</button>
+            <button class="choiceBtn" onclick="startGame('O')">Play as O</button>
+        </div>
+
+        <div id="board">
+            <div class="cell"></div>
+            <div class="cell"></div>
+            <div class="cell"></div>
+
+            <div class="cell"></div>
+            <div class="cell"></div>
+            <div class="cell"></div>
+
+            <div class="cell"></div>
+            <div class="cell"></div>
+            <div class="cell"></div>
+        </div>
+
+        <p id="status" class="status-text">Choose X or O to start.</p>
+    </section>
+
+    <section class="game-layout">
+        <div class="panel">
+            <%- include("../partials/gameReviews") %>
+        </div>
+
+        <aside class="side-panel">
+            <div class="panel">
+                <%- include("../partials/gameLeaderboard") %>
+            </div>
+
+            <div class="panel">
+                <%- include("../partials/reviewForm") %>
+            </div>
+        </aside>
+    </section>
+
+</main>
+
+<script src="/js/scoreClient.js"></script>
+<script src="/js/rules.js"></script>
+<script src="/js/tictactoe.js"></script>
+
+<script>
+    startLiveLeaderboard("tictactoe");
+</script>
+
+<%- include("../partials/footer") %>

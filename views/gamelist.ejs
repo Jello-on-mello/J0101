@@ -1,0 +1,45 @@
+<%- include("partials/header") %>
+
+<main>
+
+    <section class="game-card">
+
+        <h1 class="game-title">
+            Games
+        </h1>
+
+        <div
+            style="
+                display:grid;
+                grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+                gap:20px;
+            "
+        >
+
+            <% games.forEach(game => { %>
+
+                <div class="panel">
+
+                    <h2>
+                        <%= game.title %>
+                    </h2>
+
+                    <a href="/game/<%= game.name %>">
+
+                        <button>
+                            Play
+                        </button>
+
+                    </a>
+
+                </div>
+
+            <% }) %>
+
+        </div>
+
+    </section>
+
+</main>
+
+<%- include("partials/footer") %>

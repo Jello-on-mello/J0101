@@ -1,0 +1,43 @@
+<%- include("../partials/header") %>
+
+<main class="game-page">
+
+    <section class="game-card">
+        <h1 class="game-title">Memory Game</h1>
+
+        <p>
+            Match cards on a 5x5 board. Three wrong attempts in a row ends the game.
+        </p>
+
+        <div id="game"></div>
+
+        <p id="status" class="status-text">Loading memory board...</p>
+    </section>
+
+    <section class="game-layout">
+        <div class="panel">
+            <%- include("../partials/gameReviews") %>
+        </div>
+
+        <aside class="side-panel">
+            <div class="panel">
+                <%- include("../partials/gameLeaderboard") %>
+            </div>
+
+            <div class="panel">
+                <%- include("../partials/reviewForm") %>
+            </div>
+        </aside>
+    </section>
+
+</main>
+
+<script src="/js/scoreClient.js"></script>
+<script src="/js/rules.js"></script>
+<script src="/js/memory.js"></script>
+
+<script>
+    startLiveLeaderboard("memory");
+</script>
+
+<%- include("../partials/footer") %>

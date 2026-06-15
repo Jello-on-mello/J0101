@@ -1,0 +1,24 @@
+<h2>Leaderboard</h2>
+
+<ul id="leaderboard">
+
+    <% if (typeof scores !== "undefined" && scores.length > 0) { %>
+
+        <% scores.forEach((score, index) => { %>
+
+            <li>
+                <%= index + 1 %>.
+                <%= score.user.username %>
+                -
+                <%= score.score %>
+            </li>
+
+        <% }) %>
+
+    <% } else { %>
+
+        <li>No scores yet</li>
+
+    <% } %>
+
+</ul>

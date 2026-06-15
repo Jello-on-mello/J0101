@@ -1,0 +1,47 @@
+<%- include("../partials/header") %>
+
+<main class="game-page">
+
+    <section class="game-card">
+        <h1 class="game-title">Reaction Time</h1>
+
+        <p>
+            Press Start, wait for the countdown and random delay, then click the button as fast as possible.
+        </p>
+
+        <div class="game-actions">
+            <button onclick="startGame()">Start</button>
+        </div>
+
+        <div id="box"></div>
+
+        <p id="result" class="status-text">Press Start to begin.</p>
+    </section>
+
+    <section class="game-layout">
+        <div class="panel">
+            <%- include("../partials/gameReviews") %>
+        </div>
+
+        <aside class="side-panel">
+            <div class="panel">
+                <%- include("../partials/gameLeaderboard") %>
+            </div>
+
+            <div class="panel">
+                <%- include("../partials/reviewForm") %>
+            </div>
+        </aside>
+    </section>
+
+</main>
+
+<script src="/js/scoreClient.js"></script>
+<script src="/js/rules.js"></script>
+<script src="/js/reaction.js"></script>
+
+<script>
+    startLiveLeaderboard("reaction");
+</script>
+
+<%- include("../partials/footer") %>

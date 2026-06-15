@@ -1,0 +1,91 @@
+<%- include("partials/header") %>
+
+<main>
+
+    <section class="game-card">
+
+        <h1 class="game-title">All Reviews</h1>
+
+        <form method="GET" action="/reviews" class="game-actions">
+
+            <select name="game">
+                <option value="" <%= selectedGame === "" ? "selected" : "" %>>All Games</option>
+                <option value="tictactoe" <%= selectedGame === "tictactoe" ? "selected" : "" %>>Tic Tac Toe</option>
+                <option value="memory" <%= selectedGame === "memory" ? "selected" : "" %>>Memory</option>
+                <option value="reaction" <%= selectedGame === "reaction" ? "selected" : "" %>>Reaction</option>
+                <option value="clickspeed" <%= selectedGame === "clickspeed" ? "selected" : "" %>>Click Speed</option>
+            </select>
+
+            <select name="rating">
+                <option value="" <%= selectedRating === "" ? "selected" : "" %>>All Ratings</option>
+                <option value="5" <%= selectedRating === "5" ? "selected" : "" %>>5</option>
+                <option value="4" <%= selectedRating === "4" ? "selected" : "" %>>4</option>
+                <option value="3" <%= selectedRating === "3" ? "selected" : "" %>>3</option>
+                <option value="2" <%= selectedRating === "2" ? "selected" : "" %>>2</option>
+                <option value="1" <%= selectedRating === "1" ? "selected" : "" %>>1</option>
+            </select>
+
+            <select name="sort">
+                <option value="newest" <%= selectedSort === "newest" ? "selected" : "" %>>Newest</option>
+                <option value="oldest" <%= selectedSort === "oldest" ? "selected" : "" %>>Oldest</option>
+                <option value="rating_high" <%= selectedSort === "rating_high" ? "selected" : "" %>>Highest Rating</option>
+                <option value="rating_low" <%= selectedSort === "rating_low" ? "selected" : "" %>>Lowest Rating</option>
+            </select>
+
+            <button type="submit">Apply</button>
+
+        </form>
+
+        <% if (reviews.length > 0) { %>
+
+            <% reviews.forEach(review => { %>
+
+                <div class="review-box">
+
+                    <strong><%= review.user.username %></strong>
+
+                    <p>Game: <%= review.game %></p>
+                    <p>Rating: <%= review.rating %>/5</p>
+                    <p><%= review.comment %></p>
+
+                    <% if (
+                        user &&
+                        review.user &&
+                        review.user._id.toString() === user._id.toString()
+                    ) { %>
+
+                        <div class="game-actions">
+
+                            <a href="/reviews/edit/<%= review._id %>">
+                                <button type="button">Edit</button>
+                            </a>
+
+                            <form
+                                action="/reviews/delete/<%= review._id %>"
+                                method="POST"
+                                style="display:inline;"
+                            >
+                                <button type="submit" class="danger-btn">
+                                    Delete
+                                </button>
+                            </form>
+
+                        </div>
+
+                    <% } %>
+
+                </div>
+
+            <% }) %>
+
+        <% } else { %>
+
+            <p>No reviews found.</p>
+
+        <% } %>
+
+    </section>
+
+</main>
+
+<%- include("partials/footer") %>

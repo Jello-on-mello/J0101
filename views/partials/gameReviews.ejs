@@ -1,0 +1,49 @@
+<h2>Reviews</h2>
+
+<% if (reviews && reviews.length > 0) { %>
+
+    <% reviews.forEach(review => { %>
+
+        <div class="review-box">
+
+            <strong><%= review.user.username %></strong>
+
+            <p>Rating: <%= review.rating %>/5</p>
+
+            <p><%= review.comment %></p>
+
+            <% if (
+                user &&
+                review.user &&
+                review.user._id.toString() === user._id.toString()
+            ) { %>
+
+                <div class="game-actions">
+
+                    <a href="/reviews/edit/<%= review._id %>">
+                        <button type="button">Edit</button>
+                    </a>
+
+                    <form
+                        action="/reviews/delete/<%= review._id %>"
+                        method="POST"
+                        style="display:inline;"
+                    >
+                        <button type="submit" class="danger-btn">
+                            Delete
+                        </button>
+                    </form>
+
+                </div>
+
+            <% } %>
+
+        </div>
+
+    <% }) %>
+
+<% } else { %>
+
+    <p>No reviews yet.</p>
+
+<% } %>
